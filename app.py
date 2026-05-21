@@ -25,7 +25,23 @@ def create_app() -> Flask:
         if request.method == "POST":
             title = (request.form.get("title") or "").strip()
             body = (request.form.get("body") or "").strip()
-            # TASK 01 will add validation here.
+            title_error = None
+            body_error = None
+
+            if not title:
+                title_error = "Title is required"
+            if not body:
+                body_error = "Body is required"
+
+            if title_error or body_error:
+                return render_template(
+                    "new_note.html",
+                    title=title,
+                    body=body,
+                    title_error=title_error,
+                    body_error=body_error,
+                )
+
             app.notes.append({"title": title, "body": body})
             return redirect(url_for("home"))
         return render_template("new_note.html")
